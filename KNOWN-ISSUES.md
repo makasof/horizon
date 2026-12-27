@@ -120,8 +120,8 @@ narrow shader shape and a triangle edge in the same pixel.
 
 That is the case when the guide's "Graphics" item says the GPU cannot draw for iOS. To ask for a
 GPU, give its tracking issue a 👍 or write in
-[Discussions](https://github.com/tiann/iDroid/discussions/categories/ideas), rather than opening an
-issue.
+[Discussions](https://github.com/tiann/iDroid/discussions/categories/ideas), rather than opening
+an issue.
 
 ## The signing key
 
