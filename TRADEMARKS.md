@@ -20,8 +20,8 @@ as the sign of this project.
   "works with iDroid".
 - Pass on the project's own releases unchanged, with their name and icon, and build an
   unchanged tagged release from its source and pass that on under the same name.
-- Write about the project, review it, teach with it, and show its name and picture when you
-  do.
+- Write about the project, review it, teach with it, and show its name and picture when
+  you do.
 
 ## What you may not do
 
