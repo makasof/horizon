@@ -4,8 +4,8 @@
 
 Every issue, discussion and pull request is read; an automated review reads each pull
 request first. A mention of the maintainer does not move anything ahead, and replies come
-in batches, not as notifications arrive; asking again, in the same thread or another, does not
-either. Mention the maintainer when it is needed: a disagreement, a decision that is
+in batches, not as notifications arrive; asking again, in the same thread or another, does
+not either. Mention the maintainer when it is needed: a disagreement, a decision that is
 theirs to make, or work in several issues or pull requests to coordinate. Say what is
 needed in that comment. Otherwise, what helps is what the forms ask for: the logs for a
 bug, and for a pull request what you ran and what you saw.
@@ -73,9 +73,9 @@ By making a contribution to this project, I certify that:
     indicated in the file; or
 
 (b) The contribution is based upon previous work that, to the best
-    of my knowledge and belief, is covered under an appropriate open source
-    license, and I have the right under that license to submit
-    such work with modifications, whether created in whole or in part
+    of my knowledge, is covered under an appropriate open source
+    license and I have the right under that license to submit that
+    work with modifications, whether created in whole or in part
     by me, under the same open source license (unless I am
     permitted to submit under a different license), as indicated
     in the file; or
