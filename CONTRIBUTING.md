@@ -1,58 +1,57 @@
 # Contributing
 
-## Issues, discussions and pull requests
+## Issue, discussion และ pull request
 
-Every issue, discussion and pull request is read; an automated review reads each pull
-request first. A mention of the maintainer does not move anything ahead, and replies come
-in batches, not as notifications arrive; asking again, in the same thread or another, does
-not either. Mention the maintainer when it is needed: a disagreement, a decision that is
-theirs to make, or work in several issues or pull requests to coordinate. Say what is
-needed in that comment. Otherwise, what helps is what the forms ask for: the logs for a
-bug, and for a pull request what you ran and what you saw.
+ทุก issue, discussion และ PR มีคนอ่าน มี review อัตโนมัติอ่าน PR เป็นตัวแรก เรียก
+maintainer ตรง ๆ ไม่ได้ช่วยให้ไวขึ้น และคำตอบส่งเป็นชุด ไม่ได้ตอบทันทีที่ notification
+เข้า ถามซ้ำใน thread เดิมหรือ thread ใหม่ก็ไม่ไวขึ้นเหมือนกัน เรียก maintainer เมื่อ
+จำเป็นเท่านั้น: ที่เถียงกันไม่ลง การตัดสินที่เป็นของเขา หรืองานที่ต้องประสานข้ามหลาย
+issue/PR และพิมพ์ในคอมเมนต์นั้นให้ชัดว่าต้องการอะไร นอกนั้นสิ่งที่ช่วยได้คือสิ่งที่
+ฟอร์มถาม: log ของบั๊ก และสำหรับ PR คือคุณรันอะไรแล้วเห็นอะไร
 
-## Android settings and translations
+## การตั้งค่า Android และคำแปล
 
-For a new setting, a change to user-facing text or a translation-only pull request,
-see [Settings and translations](docs/settings-and-translations.md). Run
-`python3 scripts/check-translations.py` from the repository root to check the resources.
-To see what's missing in a language, add e.g. `--missing values-es`.
+จะเพิ่ม setting ใหม่ แก้ข้อความที่ผู้ใช้เห็น หรือส่ง PR เฉพาะคำแปล ดู
+[Settings and translations](docs/settings-and-translations.md) รัน
+`python3 scripts/check-translations.py` จากราก repo เพื่อตรวจ resources อยากดูว่า
+ภาษาไหนขาดอะไร เติมเช่น `--missing values-es`
 
 ## License
 
-iDroid is under the GNU GPL, version 3 or later ([LICENSE](LICENSE)). What you contribute
-is under the license of the file it goes into, the GPL unless the file says otherwise:
-you keep your copyright, and the project and everyone else receive your work under that
-license. Each source file says its license on its first line (or the line after `#!`):
+iDroid อยู่ภายใต้ GNU GPL เวอร์ชัน 3 ขึ้นไป ([LICENSE](LICENSE)) ของที่คุณส่งมา
+อยู่ภายใต้ license ของไฟล์ที่มันไปอยู่ ซึ่งก็คือ GPL เว้นแต่ไฟล์นั้นจะบอกเป็นอย่าง
+อื่น: copyright ยังเป็นของคุณ และโปรเจกกับคนอื่นได้รับงานของคุณภายใต้ license เดียว
+กัน ทุกไฟล์ซอร์สบอก license ตัวเองในบรรทัดแรก (หรือบรรทัดถัดจาก `#!`):
 
 ```
 // SPDX-License-Identifier: GPL-3.0-or-later
 ```
 
-A new file carries that line. The exceptions are the files that are part of other
-projects' work, under those projects' licenses:
+ไฟล์ใหม่ใส่บรรทัดนี้ด้วย ข้อยกเว้นคือไฟล์ที่เป็นส่วนของงานโปรเจกอื่น อยู่ใต้ license
+ของโปรเจกนั้น:
 
-| Path | License |
+| พาธ | License |
 | --- | --- |
-| `gpu/patches/`, `gpu/bundle/compat/` | changes to reims-vgpu and metal2vulkan, and what their build uses: `GPL-2.0-or-later OR LGPL-3.0-or-later`, as theirs |
-| `tools/fwprep/aea/` | MIT, its authors' ([its LICENSE](tools/fwprep/aea/LICENSE)) |
-| `tools/fwprep/lzraven/` | a Go port of [liblzraven-rs](https://github.com/GravityLinux/liblzraven-rs)'s decoder, under its license: `GPL-2.0-or-later` |
+| `gpu/patches/`, `gpu/bundle/compat/` | patch ของ reims-vgpu กับ metal2vulkan และของที่ build ใช้: `GPL-2.0-or-later OR LGPL-3.0-or-later` ตามต้นฉบับ |
+| `tools/fwprep/aea/` | MIT เป็นของผู้เขียนเดิม ([LICENSE ของมัน](tools/fwprep/aea/LICENSE)) |
+| `tools/fwprep/lzraven/` | port Go ของ decoder [liblzraven-rs](https://github.com/GravityLinux/liblzraven-rs) อยู่ใต้ license เดิม: `GPL-2.0-or-later` |
 
 ## Sign-off (Developer Certificate of Origin)
 
-Every commit carries a `Signed-off-by:` line with a name and an address you can be reached
-at. The name may be your real name or a pseudonym you use consistently, such as your
-GitHub username; the address may be your GitHub noreply address
-(`<id>+<username>@users.noreply.github.com`, shown under Settings → Emails). No anonymous
-sign-offs. The line says that you certify the Developer Certificate of Origin below for
-that commit: that you may contribute it under the project's license. `git commit -s`
-adds the line:
+ทุก commit ต้องมีบรรทัด `Signed-off-by:` ตามด้วยชื่อกับที่อยู่ที่ติดต่อได้ ชื่อใช้
+ชื่อจริงหรือนามแฝงที่ใช้สม่ำเสมอก็ได้ เช่น username GitHub ที่อยู่ใช้ noreply ของ
+GitHub ได้ (`<id>+<username>@users.noreply.github.com` ดูได้ใน Settings → Emails)
+ห้าม sign-off แบบนิรนาม บรรทัดนี้คือคำรับรองว่าคุณยอมรับ DCO ข้างล่างไว้กับ commit
+นั้น: ว่าคุณมีสิทธิ์ส่งมันภายใต้ license ของโปรเจก `git commit -s` เติมบรรทัดให้เอง:
 
 ```
 Signed-off-by: Your Name <you@example.com>
 ```
 
-A pull request whose commits are not all signed off cannot be merged. To sign off the
-commits of a branch afterwards: `git rebase --signoff main`.
+PR ที่ commit ไม่ครบ sign-off จะ merge ไม่ได้ จะเติม sign-off ให้ commit ทั้ง
+branch ย้อนหลัง: `git rebase --signoff main`
+
+ตัว DCO เป็นข้อความกฎหมาย ใช้ต้นฉบับภาษาอังกฤษตามนี้:
 
 ```
 Developer Certificate of Origin
@@ -91,22 +90,22 @@ By making a contribution to this project, I certify that:
     this project or the open source license(s) involved.
 ```
 
-## Nothing of Apple's
+## ของ Apple ต้องไม่มี
 
-iDroid contains no Apple software, and it stays that way. Do not commit:
+ใน iDroid ไม่มีโซฟต์แวร์ของ Apple และต้องเป็นแบบนั้นต่อไป ห้าม commit:
 
-- any part of a firmware: binaries, libraries, the shared cache, frameworks' resources,
-  plists, images, the device tree, or anything extracted, decrypted or disassembled from
-  them, whole or in part;
-- code copied from Apple's open sources (XNU, dyld, libdispatch, CF, …). They are under
-  the APSL, which does not mix with the GPL. Read them to learn how the system behaves,
-  then write the behaviour in your own code. Names, numbers and record layouts that a
-  program needs to speak to the system (system call numbers, MIG routine numbers, a
-  structure's fields) are interfaces, not code; `kernel/gen/` holds such tables, made by
-  `tools/gen_*_names.py`, and a file that declares such things says where they come from;
-- Apple's or anyone's keys, certificates, or anything that gets around a protection
-  (an App Store app's encryption, activation);
-- code under a license the GPL, version 3, does not allow to be combined with it.
+- ส่วนไหน ๆ ของ firmware: binary, library, shared cache, resource ของ framework,
+  plist, ภาพ, device tree หรืออะไรก็ตามที่ถูกแตก ถอดรหัส หรือ disassemble ออกจาก
+  มัน ทั้งดุ้นหรือเป็นเสี้ยว
+- โค้ดที่ก๊อปมาจากซอร์สเปิดของ Apple (XNU, dyld, libdispatch, CF, ...) พวกนั้นอยู่
+  ใต้ APSL ซึ่งผสมกับ GPL ไม่ได้ อ่านได้เพื่อเรียนรู้ว่าระบบทำอะไร แล้วเขียนพฤติกรรม
+  นั้นในโค้ดของเราเอง ส่วนชื่อ เลข และ layout ของ record ที่โปรแกรมต้องใช้คุยกับ
+  ระบบ (เลข system call, เลข MIG routine, field ของ struct) เป็น interface ไม่ใช่
+  โค้ด; `kernel/gen/` เก็บตารางพวกนี้ ทำโดย `tools/gen_*_names.py` และไฟล์ที่
+  ประกาศของแบบนี้ต้องบอกด้วยว่ามาจากไหน
+- key, certificate ของ Apple หรือของใครก็ตาม หรือของที่แหกการป้องกัน (การเข้ารหัส
+  ของแอป App Store, การ activate เครื่อง)
+- โค้ดที่ GPL เวอร์ชัน 3 รวมกับ license นั้นไม่ได้
 
-Code from another project under a license that allows it (MIT, BSD, Apache-2.0, LGPL,
-GPL) keeps its copyright notice and license, and the commit says where it came from.
+โค้ดจากโปรเจกอื่นที่ license ให้รวมได้ (MIT, BSD, Apache-2.0, LGPL, GPL) เก็บ
+copyright notice กับ license เดิมไว้ และ commit บอกด้วยว่ามาจากไหน

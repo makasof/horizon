@@ -5,202 +5,197 @@
 <h1 align="center">iDroid</h1>
 
 <p align="center">
-  Run unmodified iOS natively on Android, inside an ordinary app.<br>
-  No flashing. No root. No CPU emulation.
+  เอา iOS ตัวเต็มมารันบน Android ในแอปธรรมดาแอปเดียว<br>
+  ไม่ต้อง flash ไม่ต้อง root ไม่ใช่ CPU emulation
 </p>
 
 <p align="center">
-  <a href="https://idroid.run/">Website</a> ·
-  <a href="https://github.com/tiann/iDroid/releases/latest">Download APK</a> ·
-  <a href="https://youtube.com/shorts/Af5EwiU-crM">Demo Video</a> ·
-  <a href="KNOWN-ISSUES.md">Known Issues</a> ·
+  <a href="https://idroid.run/">เว็บไซต์</a> ·
+  <a href="https://github.com/tiann/iDroid/releases/latest">ดาวน์โหลด APK</a> ·
+  <a href="https://youtube.com/shorts/Af5EwiU-crM">วิดีโอตัวอย่าง</a> ·
+  <a href="KNOWN-ISSUES.md">ปัญหาที่รู้อยู่แล้ว</a> ·
   <a href="https://github.com/tiann/iDroid/discussions">Discussions</a>
 </p>
 
 ---
 
-iDroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively
-on your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU
-emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.
-This fork is iOS alone: the iPhone's system, the phone's firmware, and nothing of the other
-devices ([Supported system](#supported-systems)).
+iDroid เอา iOS ตัวเต็ม (ไม่ได้แก้อะไรเลย) มารันบน Android - ถึงขั้น Home Screen กับเปิดแอปได้ -
+โดยรันสด ๆ บน CPU arm64 ของเครื่องเอง อยู่ในแอปธรรมดา ไม่ต้อง root ไม่ต้อง flash
+ไม่มี CPU emulation ก็ไม่มี hypervisor มีแค่โปรแกรมเล็ก ๆ ตัวนึงชื่อ `ikernel` มายืนแทน
+kernel XNU ของ Apple ส่วน fork นี้เหลือ iOS อย่างเดียว: ระบบของ iPhone กับ firmware
+ของเครื่องโทรศัพท์ จบ ไม่มีเครื่องอื่น ([ระบบที่รองรับ](#ระระบบที่รองรับ))
 
-> **A partial upload.** This GitHub copy carries the front page and the build entry points;
-> the complete tree lands with the steps in [PUBLISHING.md](PUBLISHING.md).
+> **อัปโหลดยังไม่ครบ** GitHub อันนี้มีหน้าแรกกับจุดเริ่ม build เท่านั้น ตัวเต็มเดี๋ยวลงตาม
+> ขั้นตอนใน [PUBLISHING.md](PUBLISHING.md)
 
-> **Work in progress.** Expect rough edges and missing features. iDroid contains no Apple
-> software: the app downloads the firmware directly from Apple's servers onto your device.
+> **ยังทำไม่จบ** เจอขรุขระหรือฟีเจอร์ที่ยังไม่มีเป็นเรื่องปกติ ใน iDroid ไม่มีโค้ดของ Apple เลย:
+> แอปจะโหลด firmware จากเซิร์ฟเวอร์ของ Apple ตรง ๆ ลงเครื่องคุณเอง
 
-## Demo
+## ตัวอย่าง
 
 <p align="center">
   <a href="https://youtube.com/shorts/Af5EwiU-crM">
-    <img src="https://img.youtube.com/vi/Af5EwiU-crM/maxresdefault.jpg" alt="iOS 27.2 running on Android in an ordinary app" width="600">
+    <img src="https://img.youtube.com/vi/Af5EwiU-crM/maxresdefault.jpg" alt="iOS 27.2 รันบน Android ในแอปธรรมดา" width="600">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://youtube.com/shorts/Af5EwiU-crM">Watch on YouTube Shorts: iOS 27.2 running on Android in an ordinary app</a>
-  · Interactive preview at <a href="https://idroid.run/">idroid.run</a>
+  <a href="https://youtube.com/shorts/Af5EwiU-crM">ดูบน YouTube Shorts: iOS 27.2 รันบน Android ในแอปธรรมดา</a>
+  · ลองเล่นออนไลน์ได้ที่ <a href="https://idroid.run/">idroid.run</a>
 </p>
 
-## Supported system
+## ระบบที่รองรับ
 
-| System | Device | Status | Download | Free storage |
+| ระบบ | เครื่อง | สถานะ | ดาวน์โหลด | พื้นที่ว่างที่ต้องมี |
 | --- | --- | --- | --- | --- |
-| **iOS 27.2.1** | iPhone 14 | The one this fork runs | 11 GB | 50 GB |
+| **iOS 27.2.1** | iPhone 14 | ระบบเดียวที่ fork นี้รัน | 11 GB | 50 GB |
 
-The first-run guide starts at the phone's checks and downloads and prepares its firmware on
-the phone. The other systems' code paths are gone from this fork's app.
+ตอนเปิดครั้งแรกจะมีคู่มือเดินตั้งแต่เช็กเครื่อง ไปจนโหลด firmware กับเตรียมมันในเครื่อง
+โค้ดของระบบอื่น ๆ ถูกถอดออกจากแอปของ fork นี้ไปแล้ว
 
-## What it can do
+## ทำอะไรได้บ้าง
 
-This list is about iOS; the other systems share the kernel, the graphics and the network.
+ลิสต์นี้พูดถึง iOS ส่วนระบบอื่นใช้ kernel, กราฟิก กับเน็ตชุดเดียวกัน
 
-- **Ordinary app, no flashing or root.** Your Android system and data stay untouched.
-  Switching away keeps iOS running in the background; force-stopping or uninstalling the app
-  shuts it down cleanly.
-- **Native speed.** iOS code runs directly on your phone's CPU with no instruction
-  translation. After initial setup, iOS boots to the Home Screen in under a minute.
-- **Hardware-accelerated graphics (up to 120 FPS).** Metal runs on your phone's GPU via
-  Vulkan at up to your screen's refresh rate. Devices without a supported GPU are not
-  supported; CPU rendering can be chosen there, and is slow.
-- **Full-screen touch, gestures, keys, and sound.** Displays edge-to-edge around camera
-  cutouts, supports iOS edge swipes (Home, Control Center) and Android volume keys, and
-  plays iOS audio through your speaker.
-- **Internet access.** iOS apps share your Android device's outbound network connection,
-  while internal listening services stay confined to loopback.
-- **Install `.ipa` apps.** Share an `.ipa` file to iDroid or open it with *"Install in
-  iOS"* to install unencrypted builds onto the Home Screen. (App Store downloads are
-  encrypted and will not run.) The same installer accepts IPA-format `.tipa` files.
-  For downloads inside iOS, install **iDroid Assistant** in Android settings
-  within iDroid, then share a file from Files to iDroid and confirm in iOS.
-  This does not provide TrollStore privileges.
-- **Browse an Android folder in Files (experimental).** Choose *Shared Android folder*
-  in iDroid settings and grant read access to one folder. In the iOS assistant, tap
-  *Connect or refresh Android folder*, then enable *iDroid* in *Files → Browse → … → Edit*.
-  Update the assistant in iDroid settings after upgrading the bundled provider.
-  Refresh from the assistant after changes. Stopping sharing blocks new reads but
-  does not erase copies already downloaded to iOS.
+- **แอปธรรมดา ไม่ต้อง flash ไม่ต้อง root** Android กับข้อมูลในเครื่องไม่ถูกแตะต้อง
+  สวิตช์ออกไป iOS ยังรันต่อในแบ็คกราวด์ ถ้า force-stop หรือลบแอปทิ้งคือปิดสะอาด ๆ
+- **เร็วเท่าเครื่อง** โค้ด iOS รันบน CPU ของเครื่องโดยตรง ไม่มีการแปล instruction
+  หลังตั้งค่าครั้งแรกจบ iOS boot ถึง Home Screen ในไม่ถึงนาที
+- **กราฟิกใช้ GPU สูงสุด 120 FPS** Metal วิ่งบน GPU ของเครื่องผ่าน Vulkan ได้ถึง
+  refresh rate ของจอ เครื่องที่ GPU ไม่รองรับจะไม่มีกราฟิก GPU ให้ใช้ เลือก CPU
+  rendering ได้แต่ช้ามาก
+- **ทัชเต็มจอ เจสเจอร์ ปุ่ม เสียง ครบ** จอเต็มขอบรอบเว้ากล้อง รับ iOS edge swipe
+  (Home, Control Center) กับปุ่มเสียงของ Android เสียง iOS ออกลำโพงเครื่อง
+- **ใช้เน็ตได้** แอป iOS ใช้เน็ตขาออกของ Android ร่วมกัน แต่ service ที่ฟังข้างใน
+  ถูกล็อกไว้ที่ loopback เท่านั้น
+- **ติดตั้งแอป `.ipa` ได้** แชร์ไฟล์ `.ipa` มาที่ iDroid หรือเปิดด้วย *"Install in
+  iOS"* จะติดตั้ง build ที่ไม่ได้เข้ารหัสลง Home Screen ได้ (แอปที่โหลดจาก App Store
+  เข้ารหัสไว้ รันไม่ได้) ตัว installer เดียวกันรับ `.tipa` แบบ IPA ด้วย ถ้าจะโหลดไฟล์
+  จากใน iOS ให้ติดตั้ง **iDroid Assistant** ใน Android settings ข้างใน iDroid แล้ว
+  แชร์ไฟล์จาก Files มาที่ iDroid ยืนยันใน iOS อีกที (วิธีนี้ไม่ได้ให้สิทธิ์ระดับ
+  TrollStore นะ)
+- **เปิดโฟลเดอร์ Android ใน Files ได้ (ทดลอง)** เลือก *Shared Android folder* ใน
+  iDroid settings แล้วให้สิทธิ์อ่านโฟลเดอร์เดียว ใน assistant กด *Connect or refresh
+  Android folder* แล้วเปิด *iDroid* ที่ *Files → Browse → ... → Edit* อัปเดตตัว
+  assistant ใน iDroid settings หลังอัปเดต provider ที่มากับแอป แก้ไฟล์เสร็จกด
+  refresh จาก assistant อีกรอบ ถ้าปิดแชร์ การอ่านครั้งใหม่จะโดนบล็อก แต่ไฟล์ที่โหลด
+  ลง iOS ไปแล้วไม่หาย
 
-## How it works
+## ทำงานยังไง
 
-Android phones and Apple's devices share the arm64 architecture, so iDroid replaces only the
-kernel. iOS is the example here; the other systems run the same way:
+Android กับเครื่อง Apple ใช้ CPU arm64 คู่กันอยู่แล้ว iDroid เลยเปลี่ยนแค่ kernel
+ขอยก iOS เป็นตัวอย่าง ระบบอื่นวิ่งแบบเดียวกันหมด:
 
-- **`ikernel` plays XNU.** Every system call iOS makes is intercepted via `seccomp` and
-  answered by `ikernel` (BSD calls, Mach IPC, IOKit, and more).
-- **Real processes.** Each iOS process runs as a Linux process inside the app's sandbox,
-  sharing kernel state through shared memory.
-- **Metal on your GPU.** On supported GPUs, Metal is translated to Vulkan through
-  [reims-vgpu](https://github.com/steelbrain/reims-vgpu) and `metal2vulkan`, with CPU
-  rendering as fallback.
-- **Hardware described, not emulated.** The display, touch, volume keys, speaker, and motion
-  sensors (accelerometer, gyroscope, magnetometer, with device motion and which way up the
-  phone is held, so the screen turns with it), and the ambient light sensor (for True Tone)
-  are exposed directly to iOS as its own devices.
+- **`ikernel` เล่นเป็น XNU** system call ทุกตัวที่ iOS เรียกถูกดักด้วย `seccomp`
+  แล้วให้ `ikernel` เป็นคนตอบ (BSD call, Mach IPC, IOKit และอีกเพียบ)
+- **process จริง** process ของ iOS แต่ละตัววิ่งเป็น Linux process ข้างใน sandbox
+  ของแอป แชร์ state กันผ่าน shared memory
+- **Metal ลง GPU จริง** บน GPU ที่รองรับ Metal จะถูกแปลเป็น Vulkan ผ่าน
+  [reims-vgpu](https://github.com/steelbrain/reims-vgpu) กับ `metal2vulkan`
+  มี CPU rendering เป็นทางสำรอง
+- **อุปกรณ์บอกไปตรง ๆ ไม่ได้ emulate** จอ ทัช ปุ่มเสียง ลำโพง เซ็นเซอร์ขยับ
+  (accelerometer, gyroscope, magnetometer รวม device motion กับทิศที่ถือเครื่อง
+  จอเลยหมุนตาม) และเซ็นเซอร์แสงรอบตัว (สำหรับ True Tone) ถูกเปิดให้ iOS ใช้เหมือน
+  เป็นอุปกรณ์ของมันเอง
 
-For technical details, see [docs/architecture.md](docs/architecture.md) and
-[gpu/README.md](gpu/README.md).
+รายละเอียดเชิงเทคนิคอยู่ที่ [docs/architecture.md](docs/architecture.md) กับ
+[gpu/README.md](gpu/README.md)
 
-## Requirements
+## สิ่งที่เครื่องต้องมี
 
-The in-app setup guide checks your device automatically. See
-[KNOWN-ISSUES.md](KNOWN-ISSUES.md) for current device and GPU compatibility.
+คู่มือตั้งค่าในแอปเช็กเครื่องให้เองอัตโนมัติ เรื่องความเข้ากันได้ของเครื่องกับ GPU
+ดูสถานะปัจจุบันที่ [KNOWN-ISSUES.md](KNOWN-ISSUES.md)
 
-| Requirement | Details |
+| เรื่อง | รายละเอียด |
 | --- | --- |
-| **Processor** | arm64 with LSE atomics |
-| **Kernel** | Linux 4.19+ without pointer authentication. With it, Linux 5.13+ or a kernel with PAC key control backported (e.g. Android 5.10 GKI). |
-| **Memory** | 6 GB RAM for iOS, 8 GB recommended. Support for 4 GB is experimental. Enable memory expansion if available. |
-| **Free storage** | 50 GB free for iOS (less when using a local IPSW file) |
-| **GPU** | Android 11 or later and a supported GPU ([KNOWN-ISSUES.md](KNOWN-ISSUES.md#gpu)). Other devices are not supported: iOS starts there only once you choose CPU rendering, which is slow. |
-| **Firmware** | iOS 27.2.1 for iPhone 14, downloaded from Apple's servers during setup (Apple's software, under Apple's license; complying with that license is up to you) |
+| **CPU** | arm64 ที่มี LSE atomics |
+| **Kernel** | Linux 4.19+ ที่ไม่มี pointer authentication ถ้ามีต้องเป็น Linux 5.13+ หรือ kernel ที่ backport การควบคุม PAC key มาแล้ว (เช่น Android 5.10 GKI) |
+| **RAM** | iOS ใช้ 6 GB แนะนำ 8 GB การรองรับ 4 GB ยังทดลองอยู่ เปิด memory expansion ด้วยถ้ามี |
+| **พื้นที่ว่าง** | 50 GB สำหรับ iOS (น้อยกว่านี้ถ้าใช้ไฟล์ IPSW ที่มีในเครื่องแล้ว) |
+| **GPU** | Android 11 ขึ้นไป กับ GPU ที่รองรับ ([KNOWN-ISSUES.md](KNOWN-ISSUES.md#gpu)) เครื่องอื่นไม่รองรับ: iOS จะ boot ผ่านได้ก็ต่อเมื่อเลือก CPU rendering ซึ่งช้า |
+| **Firmware** | iOS 27.2.1 ของ iPhone 14 โหลดจากเซิร์ฟเวอร์ Apple ตอนตั้งค่า (เป็นโปรแกรมของ Apple ใช้ตาม license ของ Apple เรื่องไปทำตาม license เป็นหน้าที่ของคุณเอง) |
 
-## Getting started
+## เริ่มยังไง
 
-1. Download the latest `iDroid-*.apk` from
-   [Releases](https://github.com/tiann/iDroid/releases/latest), install it, and open it.
-   Untested builds of the latest code, made at every change, are the
-   [beta](https://github.com/tiann/iDroid/releases/tag/beta) pre-release; turn on
-   **Settings → About and updates → Beta builds** to be offered them in the app.
-2. Follow the first-run setup guide:
-   - **Check device:** checks processor, kernel, memory, storage, and GPU.
-   - **Allow processes:** lifts Android's child-process ("phantom process") limit
-     (Developer options on Android 13+, ADB on Android 12) and allows background running.
-   - **Get firmware:** downloads the required firmware (~11 GB for iOS, resumable) from
-     Apple's servers, or lets you pick a firmware file already on your phone.
-   - **Prepare:** unpacks and prepares the firmware on the phone (about two minutes).
-3. **Boot.** The first boot of iOS takes a few minutes at the Apple logo, like setting up a
-   newly restored iPhone. Later boots take under a minute and go straight to the Home Screen
-   (by default there is no lock screen, and the side button does not lock; Settings → Display and graphics → Lock Screen turns the guest's own Lock Screen on, locking iOS when you leave iDroid and waking it to the Cover Sheet when you return — swipe up to unlock, with no guest passcode, so Android's lock remains the protection).
+1. โหลด `iDroid-*.apk` ตัวล่าสุดจาก [Releases](https://github.com/tiann/iDroid/releases/latest)
+   install แล้วเปิดเลย build จากโค้ดล่าสุดที่ยังไม่ผ่านทดสอบ ทำออกมาทุกครั้งที่แก้โค้ด
+   อยู่ใน pre-release [beta](https://github.com/tiann/iDroid/releases/tag/beta) เปิด
+   **Settings → About and updates → Beta builds** แล้วแอปจะชวนอัปเดตให้เอง
+2. เดินตามคู่มือตั้งค่าครั้งแรก:
+   - **เช็กเครื่อง:** CPU, kernel, RAM, พื้นที่ กับ GPU
+   - **ขอสิทธิ์ process:** ยกลิมิต child process ("phantom process") ของ Android
+     (Developer options บน Android 13+, ADB บน Android 12) และขอสิทธิ์รันแบ็คกราวด์
+   - **โหลด firmware:** โหลด firmware ที่ต้องใช้ (~11 GB สำหรับ iOS โหลดต่อจากครั้ง
+     ค้างได้) จากเซิร์ฟเวอร์ Apple หรือเลือกไฟล์ firmware ที่มีในเครื่องแล้ว
+   - **เตรียม:** แตกไฟล์กับเตรียม firmware ในเครื่อง (ประมาณสองนาที)
+3. **Boot** boot แรกของ iOS ใช้เวลาหลายนาทีตรงโลโก้ Apple เหมือนเปิด iPhone ที่เพิ่ง
+   restore boot ต่อ ๆ ไปไม่ถึงนาทีตรงเข้า Home Screen เลย (ค่าเริ่มต้นไม่มี lock screen
+   ปุ่มข้างก็ไม่ล็อก ถ้าอยากได้ Settings → Display and graphics → Lock Screen เปิด
+   Lock Screen ของ iOS เองได้ - ออกจาก iDroid เมื่อไหร่ iOS ถูกล็อก กลับมาจะตื่นที่
+   Cover Sheet เลื่อนขึ้นปลดล็อก ไม่มี passcode ของ iOS ให้ล็อกของ Android เป็นตัว
+   ป้องกันแทน)
 
-### External keyboards
+### คีย์บอร์ดภายนอก
 
-Connect a physical keyboard to Android before boot or while iOS is running. The phone
-accepts up to eight keyboards independently, including standalone keypads that
-Android identifies by their ten numeric keypad keys. To select a layout in iOS, open
-**Settings → General → Keyboard → Hardware Keyboard**. Android forwards key presses.
-iOS handles input methods and key repeat. Leaving the panel releases held keys.
-Unplugging the last keyboard removes it from iOS and restores software input.
-Android can reserve system shortcuts and some keyboards handle Fn internally. Lock lights
-can follow iOS only when Android exposes them as individually controllable lights.
+ต่อคีย์บอร์ดกับ Android ก่อน boot หรือระหว่าง iOS รันก็ได้ เครื่องรับได้ถึงแปด
+คีย์บอร์ดพร้อมกัน รวม keypad แยกที่ Android มองเห็นจากปุ่มตัวเลขสิบปุ่มของมัน เลือก
+layout ใน iOS ที่ **Settings → General → Keyboard → Hardware Keyboard** Android
+ส่ง key press ให้ iOS จัดการ input method กับ key repeat เอง ออกจาก panel แล้ว
+ปุ่มที่กดค้างจะถูกปล่อยให้ ถอดคีย์บอร์ดตัวสุดท้ายออกมันจะหายจาก iOS และกลับไป
+พิมพ์บนจอ Android ส่วน shortcut ระดับระบบ Android อาจสงวนไว้ บางคีย์บอร์ดจัดการ Fn
+ในตัว ไฟล็อกจะตาม iOS ได้เมื่อ Android เปิดให้ควบคุมทีละดวงเท่านั้น
 
-### External mice
+### เมาส์
 
-Connect a mouse to Android before or while iOS is running. iOS receives up to eight
-independent mice with relative movement, horizontal and vertical scrolling and up to
-eight buttons when Android delivers the extra buttons as distinct keys. Apps can
-use `GCMouse` directly. iDroid does not draw a cursor or turn clicks into touches.
-If a typing keyboard also advertises a mouse, its pointer appears only after actual
-movement, a mouse button press or scrolling. Typing alone does not capture the pointer.
+ต่อเมาส์กับ Android ก่อน boot หรือระหว่างรันก็ได้ iOS รับเมาส์ได้ถึงแปดตัวแยกกัน
+มีการขยับแบบ relative เลื่อนแนวตั้งกับแนวนอน และปุ่มได้ถึงแปดปุ่ม เมื่อ Android
+ส่งปุ่มพิเศษมาเป็น key แยก แอปเรียกใช้ `GCMouse` ตรง ๆ ได้ iDroid ไม่วาด cursor
+เองและไม่แปลง click เป็น touch ถ้าคีย์บอร์ดอันไหนโฆษณาตัวเองเป็นเมาส์ด้วย pointer
+ของมันจะโผล่เมื่อขยับจริง กดปุ่มเมาส์ หรือเลื่อนเท่านั้น พิมพ์อย่างเดียวไม่ดึง pointer
+มาให้
 
-For the iPhone system pointer, enable **Settings → Accessibility → Touch → AssistiveTouch**
-in iOS. **Pointer Style** controls automatic hiding. **Always Show Menu** controls the
-floating menu button.
+pointer ของระบบ iPhone เปิดที่ **Settings → Accessibility → Touch → AssistiveTouch**
+ใน iOS **Pointer Style** คุมการซ่อนอัตโนมัติ **Always Show Menu** คุมปุ่มเมนูลอย
 
 ### Stylus
 
-An Android stylus such as the S Pen is an Apple Pencil on the iPad, with pressure, tilt,
-hovering and the eraser. A click of the pen's button is the Pencil's double-tap (in Notes,
-for example, it switches to the eraser and back). The iPhone and the Mac take no Apple Pencil,
-so there the pen is a mouse: hovering moves the pointer, the tip taps (the Mac's left
-button), and a click of the pen's button, or the tip with the button held, is a right click. The iPhone shows its
-pointer only with AssistiveTouch on, as for a mouse.
+stylus ของ Android อย่าง S Pen บน iPad คือ Apple Pencil มีแรงกด การเอียง hover
+กับยางลบ กดปุ่มข้างปากกาหนึ่งครั้ง = double-tap ของ Pencil (ใน Notes เช่น สลับเป็น
+ยางลบแล้วกลับมา) iPhone กับ Mac ไม่รับ Apple Pencil ปากกาจึงกลายเป็นเมาส์ตรงนั้น:
+hover ขยับ pointer จิ้มปลาย = คลิกซ้าย (ของ Mac) และกดปุ่มข้าง หรือจิ้มปลายพร้อม
+กดปุ่มค้าง = คลิกขวา pointer ของ iPhone โผล่เมื่อเปิด AssistiveTouch เท่านั้น
+เหมือนกรณีเมาส์
 
-### Game controllers
+### จอยเกม
 
-Connect up to four controllers to Android before boot or while iOS is running.
-Each has its own sticks, triggers, buttons, player indicator and vibration output.
-Disconnecting one releases its controls without resetting the others. Games use the
-system Game Controller framework. Controller-specific features depend on what Android
-exposes. Player lights and independent motors require support from the controller and
-Android. Nintendo player assignment stays in iOS because Android's Switch LED driver can
-block input across the entire phone. iDroid never opens a light session on these
-controllers or drives raw brightness LEDs as player indicators. Rumble needs Android
-to expose a controller vibrator. For instance, a Switch-compatible controller can
-provide motion but not vibration on a kernel built without Nintendo force feedback.
+ต่อจอยได้ถึงสี่ตัว ก่อน boot หรือระหว่างรันก็ได้ แต่ละตัวมี stick, trigger, ปุ่ม,
+ไฟเลขผู้เล่น และ vibration ของตัวเอง ถอดตัวไหน ควบคุมของตัวนั้นหลุดไปโดยไม่รีเซ็ต
+ตัวอื่น เกมใช้ Game Controller framework ของระบบ ฟีเจอร์เฉพาะของจอยขึ้นกับว่า
+Android เปิดให้เห็นอะไร ไฟผู้เล่นกับมอเตอร์แยกต้องจอยกับ Android รองรับด้วย เรื่อง
+เลขผู้เล่นของ Nintendo ตัดสินใจที่ iOS เพราะ driver LED ของ Switch บน Android อาจ
+ไปบล็อก input ทั้งเครื่อง iDroid จึงไม่เปิด light session กับจอยแบบนี้เอง และไม่ไป
+หรี่ LED ดิบ ๆ มาทำเป็นไฟผู้เล่น rumble ต้องให้ Android เปิด vibrator ของจอย เช่น
+จอยแบบ Switch อาจให้ motion ได้แต่ vibration ไม่ได้ ถ้า kernel build แบบไม่มี
+Nintendo force feedback
 
-A left and right Joy-Con automatically share one slot. Existing pairs stay together.
-Disconnect either half to use the other separately. With several unmatched
-halves, Android device order decides the pairs.
+Joy-Con ซ้ายขวาจับคู่กันอัตโนมัติในสล็อตเดียว คู่ที่จับไว้แล้วอยู่ด้วยกัน ถอดข้าง
+ไหนก็ใช้อีกข้างแยกได้ ถ้ามีข้างเดี่ยวหลายตัว Android จะจับคู่ตามลำดับ device
 
-On Android 12 or later, controllers can supply their own accelerometer and gyroscope
-and receive RGB light commands. DualShock 4 and DualSense touchpads need absolute
-Android touchpad events. Elite paddles and M1–M4 need distinct key codes. Buttons
-that firmware maps to the same codes as face buttons remain indistinguishable.
-An unambiguously matched USB controller headset can play the guest's audio. Other
-audio routes stay with Android. There is no controller microphone input, programmable
-DualSense trigger resistance, HD audio haptics or vendor configuration editor.
+บน Android 12 ขึ้นไป จอยให้ accelerometer กับ gyroscope ของตัวเองได้ และรับคำสั่ง
+ไฟ RGB ได้ touchpad ของ DualShock 4 กับ DualSense ต้องใช้ touch event แบบ absolute
+paddle ของ Elite กับ M1-M4 ต้องมี key code แยก ปุ่มที่ firmware ส่งมาซ้ำกับปุ่มหน้า
+จะแยกไม่ออก หูฟัง USB ที่จับคู่กับจอยชัดเจน เปิดเสียงของ iOS ผ่านมันได้ เสียงทางอื่น
+เป็นของ Android ตามเดิม ไม่มีไมค์ผ่านจอย ไม่มี trigger resistance ของ DualSense
+ไม่มี HD audio haptics และไม่มีเครื่องมือแก้ค่าของผู้ผลิต
 
-For local builds, run `scripts/build-gamepad.sh` before `scripts/build-apk.sh` to include
-the feedback plug-in. No USB takeover or root is needed.
+ถ้า build เอง รัน `scripts/build-gamepad.sh` ก่อน `scripts/build-apk.sh` เพื่อใส่
+plug-in feedback นี้ ไม่ต้องใช้ USB takeover หรือ root
 
-### Running in Docker
+### รันใน Docker
 
-You can also run iOS with iDroid on an `arm64` Linux host (Linux 5.13+) or an Apple Silicon Mac
-(via OrbStack, Docker Desktop, or Colima) with at least 8 GB of RAM available to Docker
-(on macOS, allocate at least 8 GB to the Docker VM) and ~40 GB free disk:
+รัน iOS ด้วย iDroid บน Linux host arm64 (Linux 5.13+) หรือ Mac Apple Silicon ก็ได้
+(ผ่าน OrbStack, Docker Desktop หรือ Colima) ให้ Docker มี RAM ใช้อย่างน้อย 8 GB
+(บน macOS จัดสรร VM อย่างน้อย 8 GB) และพื้นที่ว่างราว 40 GB:
 
 ```sh
 docker run --rm -it \
@@ -211,74 +206,71 @@ docker run --rm -it \
   ghcr.io/tiann/idroid:latest
 ```
 
-The image contains no Apple firmware: on first start, it downloads the required iOS
-firmware (~11 GB) from Apple's servers into the `idroid-data` volume and prepares the
-rootfs; subsequent runs reuse that volume. Once booted, open http://127.0.0.1:8080 for the
-interactive web viewer. See [Dockerfile](Dockerfile) and
-[docker-compose.yml](docker-compose.yml) to build locally or mount optional guest
-components.
+ใน image ไม่มี firmware ของ Apple เปิดครั้งแรกจะโหลด firmware iOS (~11 GB) จาก
+เซิร์ฟเวอร์ Apple ลง volume `idroid-data` แล้วเตรียม rootfs ครั้งถัดไปใช้ volume
+เดิม boot เสร็จเปิด http://127.0.0.1:8080 เป็น web viewer ให้คุยกับเครื่องได้ ดู
+[Dockerfile](Dockerfile) กับ [docker-compose.yml](docker-compose.yml) ถ้าจะ build
+เองหรือ mount guest component เสริม
 
-### Troubleshooting & bug reports
+### ติดปัญหาและรายงานบั๊ก
 
-Read [KNOWN-ISSUES.md](KNOWN-ISSUES.md) before opening an issue. Right after the problem,
-before reopening the app (each boot overwrites the log), long-press iDroid's icon →
-**Settings** → **Feedback and diagnostics** → **Share logs**. Attach the ZIP to a
-[bug report](https://github.com/tiann/iDroid/issues/new/choose).
+อ่าน [KNOWN-ISSUES.md](KNOWN-ISSUES.md) ก่อนเปิด issue เจอปัญหาแล้วจัดการเร็ว ๆ
+ก่อนเปิดแอปใหม่ (boot แต่ละรอบทับ log เก่า) กดไอคอน iDroid ค้าง → **Settings** →
+**Feedback and diagnostics** → **Share logs** แล้วแนบ ZIP ไปกับ
+[bug report](https://github.com/tiann/iDroid/issues/new/choose)
 
-## Documentation
+## เอกสาร
 
-Want to build iDroid from source, inspect how it works, or contribute?
+อยาก build จากซอร์ส อยากรู้ว่ามันทำงานยังไง หรืออยากช่วยพัฒนา?
 
-| Document | Contents |
+| เอกสาร | ในนั้นมีอะไร |
 | --- | --- |
-| [docs/building.md](docs/building.md) | Building from source, deploying from a computer, and host-side firmware setup |
-| [docs/development.md](docs/development.md) | Running tests, `ikernel` options, remote panel/audio tools, and debugging |
-| [docs/architecture.md](docs/architecture.md) | System internals, Android app details, host links, and repository layout |
-| [gpu/README.md](gpu/README.md) | Hardware rendering, GPU build, tests, and frame-rate benchmarks |
-| [docs/gpu/README.md](docs/gpu/README.md) | GPU engineering notes and driver workarounds |
-| [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Known issues, device requirements, and GPU support status |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Licensing rules, DCO sign-off, and clean-room policy |
+| [docs/building.md](docs/building.md) | build จากซอร์ส ติดตั้งจากคอม และเตรียม firmware ฝั่ง host |
+| [docs/development.md](docs/development.md) | รันเทสต์ option ของ `ikernel` เครื่องมือ remote panel/audio และการ debug |
+| [docs/architecture.md](docs/architecture.md) | ของภายในระบบ รายละเอียดแอป Android ทางเชื่อมฝั่ง host และโครง repo |
+| [gpu/README.md](gpu/README.md) | rendering ด้วย GPU build ของ GPU เทสต์ และ benchmark เฟรมเรต |
+| [docs/gpu/README.md](docs/gpu/README.md) | โน้ตวิศวกรรม GPU กับ workaround ของ driver |
+| [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | ปัญหาที่รู้อยู่แล้ว เงื่อนไขเครื่อง และสถานะรองรับ GPU |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | กติกา license, DCO sign-off และนโยบาย clean-room |
 
-## Legal
+## เรื่องกฎหมาย
 
-iDroid is an independent project, not affiliated with or endorsed by Apple or Google.
-iOS, iPhone, iPad, iPadOS, Mac, macOS, Apple Watch, watchOS, Apple TV and tvOS are trademarks
-of Apple Inc.; Android is a trademark of Google LLC.
+iDroid เป็นโปรเจกอิสระ ไม่เกี่ยวกับ Apple หรือ Google ไม่มีใครรับรองใคร iOS,
+iPhone, iPad, iPadOS, Mac, macOS, Apple Watch, watchOS, Apple TV และ tvOS เป็น
+เครื่องหมายการค้าของ Apple Inc. Android เป็นเครื่องหมายการค้าของ Google LLC
 
-This repository contains no firmware and no code of Apple's. `kernel/gen/` holds names of
-system calls and MIG routines taken from the tables in Apple's open-source XNU;
-`gpu/bundle/compat/` declares a few calls and records as those sources give them, and names
-one class of the firmware's IOGPU framework, for the link.
+ใน repo นี้ไม่มี firmware และไม่มีโค้ดของ Apple `kernel/gen/` เก็บชื่อ system call
+กับ MIG routine ที่หยิบมาจากตารางในซอร์สเปิด XNU ของ Apple `gpu/bundle/compat/`
+ประกาศ call กับ record ไม่กี่ตัวตามที่ซอร์สพวกนั้นให้มา และชื่อ class หนึ่งของ
+framework IOGPU ใน firmware ไว้ใช้เชื่อมโยง
 
-The Android robot in the app's icon and boot picture is reproduced or modified from work
-created and shared by Google and used according to terms described in the
-[Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
-The apple is the project's own drawing.
+หุ่น Android ในไอคอนแอปกับภาพ boot มาจากงานที่ Google สร้างและแชร์ไว้ ใช้ตามเงื่อนไข
+ใน [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/)
+ส่วนลูกแอปเปิลเป็นภาพวาดของโปรเจกเอง
 
 ## License
 
-Copyright (C) 2026 the iDroid authors (each commit's author, in the git history).
+Copyright (C) 2026 ผู้เขียน iDroid (คือผู้เขียนแต่ละ commit ใน git history)
 
-iDroid is free software: you can redistribute it and/or modify it under the terms of the
-GNU General Public License as published by the Free Software Foundation, either version 3
-of the License, or (at your option) any later version ([LICENSE](LICENSE)). It is
-distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
-implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Each source file
-names its license on its first line (`SPDX-License-Identifier`).
+iDroid เป็น free software: คุณแจกจ่ายและแก้ไขมันได้ตามเงื่อนไข GNU General Public
+License ที่ Free Software Foundation ตีพิมพ์ เวอร์ชัน 3 หรือใหม่กว่าตามที่คุณเลือก
+([LICENSE](LICENSE)) แจกจ่ายด้วยความหวังว่าจะมีประโยชน์ แต่ไม่มีการรับประกันอะไร
+ทั้งสิ้น แม้การรับประกันเชิงพาณิชย์หรือความเหมาะกับงานเฉพาะก็ไม่มี ทุกไฟล์ซอร์สบอก
+license ของตัวเองในบรรทัดแรก (`SPDX-License-Identifier`)
 
-As section 7(e) of the GPL allows, the license grants no rights under trademark law to the
-name "iDroid" or to the project's picture: a changed version takes a name and an icon of its
-own ([TRADEMARKS.md](TRADEMARKS.md)).
+ตามที่มาตรา 7(e) ของ GPL เปิดให้ทำได้ license นี้ไม่ให้สิทธิ์ใด ๆ ทางเครื่องหมาย
+การค้ากับชื่อ "iDroid" หรือภาพของโปรเจก: build ที่แก้แล้วต้องใช้ชื่อกับไอคอนของ
+ตัวเอง ([TRADEMARKS.md](TRADEMARKS.md))
 
-Other people's work in the repository and in the app stays under its own license:
+งานของคนอื่นใน repo กับในแอปคง license เดิมของมัน:
 
-- `gpu/patches/` holds changes to `reims-vgpu` and `metal2vulkan`, which are their authors'
-  under the GNU GPL (version 2 or later) or LGPL (version 3 or later); the patches, and
-  `gpu/bundle/compat/` that the bundle's build uses, carry those licenses
-  (`GPL-2.0-or-later OR LGPL-3.0-or-later`). The app carries the two built from their
-  sources at the commits `gpu/sources.lock` pins, with these patches.
-- `tools/fwprep/aea/` is blacktop's, under the MIT license
-  ([its LICENSE](tools/fwprep/aea/LICENSE)).
+- `gpu/patches/` เก็บ patch ของ `reims-vgpu` กับ `metal2vulkan` ตัวโปรแกรมเป็นของ
+  ผู้เขียนเดิมภายใต้ GNU GPL (เวอร์ชัน 2 ขึ้นไป) หรือ LGPL (เวอร์ชัน 3 ขึ้นไป)
+  patch และ `gpu/bundle/compat/` ที่ build ของ bundle ใช้ อยู่ภายใต้ license พวกนั้น
+  (`GPL-2.0-or-later OR LGPL-3.0-or-later`) แอป build สองตัวนี้จากซอร์สที่
+  `gpu/sources.lock` pin ไว้ พร้อม patch เหล่านี้
+- `tools/fwprep/aea/` เป็นของ blacktop ภายใต้ MIT license
+  ([LICENSE ของมัน](tools/fwprep/aea/LICENSE))
 
-Contributions are under the license of the files they change, signed off under the
-Developer Certificate of Origin: [CONTRIBUTING.md](CONTRIBUTING.md).
+การ contribute อยู่ภายใต้ license ของไฟล์ที่แก้ พร้อม sign-off ตาม Developer
+Certificate of Origin: [CONTRIBUTING.md](CONTRIBUTING.md)

@@ -1,49 +1,47 @@
-# The iDroid name and picture
+# ชื่อกับภาพของ iDroid
 
-iDroid's code is free software under the GNU GPL, version 3 or later ([LICENSE](LICENSE)).
-The GPL is a copyright license: it lets anyone use, change and pass on the code. It gives
-no right to the project's name and picture. As section 7(e) of the GPL allows, this is an
-additional term on the whole of iDroid: **its license grants no rights under trademark
-law to the name "iDroid" or to the project's picture**.
+โค้ดของ iDroid เป็น free software ภายใต้ GNU GPL เวอร์ชัน 3 ขึ้นไป ([LICENSE](LICENSE))
+GPL เป็น license ด้าน copyright: ให้ทุกคนใช้ แก้ และส่งต่อโค้ดได้ แต่ไม่ได้ให้สิทธิ์
+กับชื่อและภาพของโปรเจก ตามที่มาตรา 7(e) ของ GPL เปิดให้ทำได้ โปรเจกใส่เงื่อนไขเพิ่ม
+กับ iDroid ทั้งตัวว่า: **license นี้ไม่ให้สิทธิ์ใด ๆ ทางเครื่องหมายการค้ากับชื่อ
+"iDroid" หรือภาพของโปรเจก**
 
-The picture is the Android robot with an apple on its belly: the app's launcher icon,
-its boot picture and animation, and the website's logo (`tools/gen_logo.py` and what it
-writes, `app/src/dev/idroid/panel/BootAnimation.java`). The Android robot on its own is
-Google's, shared under the
-[Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/);
-anyone may use the robot under that license. What is reserved is the picture as a whole,
-as the sign of this project.
+ภาพนี้คือหุ่น Android ที่มีลูกแอปเปิลอยู่ที่ท้อง: ไอคอน launcher ของแอป ภาพกับ
+animation ตอน boot และโลโก้ของเว็บ (`tools/gen_logo.py` กับของที่มันเขียน,
+`app/src/dev/idroid/panel/BootAnimation.java`) หุ่น Android เปล่า ๆ เป็นของ Google
+แชร์ภายใต้ [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/)
+ใครก็ใช้หุ่นตัวนั้นได้ภายใต้ license เดียวกัน ที่สงวนไว้คือภาพรวมทั้งชิ้น ในฐานะ
+สัญลักษณ์ของโปรเจกนี้
 
-## What you may do
+## ทำได้
 
-- Say what your work is and where it comes from: "based on iDroid", "a fork of iDroid",
-  "works with iDroid".
-- Pass on the project's own releases unchanged, with their name and icon, and build an
-  unchanged tagged release from its source and pass that on under the same name.
-- Write about the project, review it, teach with it, and show its name and picture when
-  you do.
+- บอกว่างานของคุณคืออะไร มาจากไหน: "based on iDroid", "a fork of iDroid",
+  "works with iDroid"
+- ส่งต่อ release ของโปรเจกเองแบบไม่แก้ พร้อมชื่อกับไอคอนเดิม หรือ build release ที่
+  tag ไว้จากซอร์สโดยไม่แก้ แล้วส่งต่อภายใต้ชื่อเดียวกัน
+- เขียนถึงโปรเจก รีวิว ใช้สอน และโชว์ชื่อกับภาพของมันตอนทำพวกนั้น
 
-## What you may not do
+## ทำไม่ได้
 
-- Put the name or the picture on a changed version: a fork, a build with other code, a
-  repackaged app. Give it a name and an icon of its own.
-- Use a name or a picture so close to iDroid's that people would take your work for the
-  project's, or say or suggest that the project made, tested or endorses your work.
-- Publish a changed version under the app's Android package name, `dev.idroid.panel`.
-  Android takes the package name as the app's identity: an app with the same name can
-  install as an update over the project's own.
+- เอาชื่อหรือภาพไปใส่เวอร์ชันที่แก้แล้ว: fork, build ที่เติมโค้ดอื่น, แอปที่
+  repackage ให้มันใช้ชื่อกับไอคอนของตัวเอง
+- ใช้ชื่อหรือภาพที่ใกล้ iDroid จนคนจะเข้าใจผิดว่างานของคุณคือของโปรเจก หรือบอก/ทำให้
+  เข้าใจว่าโปรเจกสร้าง ทดสอบ หรือรับรองงานของคุณ
+- เผยแพร่เวอร์ชันที่แก้แล้วใต้ชื่อ package Android ของแอป, `dev.idroid.panel`
+  Android ใช้ชื่อ package เป็นตัวตนของแอป: แอปชื่อเดียวกัน install ทับตัวของโปรเจก
+  ได้เหมือนเป็นอัปเดต
 
-## A fork, in practice
+## ถ้าจะ fork จริง ต้องแก้อะไร
 
-Change, before you publish anything built from changed code:
+แก้ก่อนเผยแพร่อะไรที่ build จากโค้ดที่แก้แล้ว:
 
-| What | Where |
+| แก้อะไร | ที่ไหน |
 | --- | --- |
-| the app's name | `android:label` in `app/AndroidManifest.xml`, the strings that name the app in `app/res/values*/strings.xml` |
-| the package name | `package` in `app/AndroidManifest.xml`, and the Java package `dev.idroid.panel` |
-| the icon and the boot picture | `tools/gen_logo.py` and what it writes (`app/res/drawable/ic_launcher_*.xml`, `assets/idroid-*.svg`), `BootAnimation.java` |
+| ชื่อแอป | `android:label` ใน `app/AndroidManifest.xml`, string ที่ตั้งชื่อแอปใน `app/res/values*/strings.xml` |
+| ชื่อ package | `package` ใน `app/AndroidManifest.xml` และ Java package `dev.idroid.panel` |
+| ไอคอนกับภาพ boot | `tools/gen_logo.py` กับของที่มันเขียน (`app/res/drawable/ic_launcher_*.xml`, `assets/idroid-*.svg`), `BootAnimation.java` |
 
-Questions about using the name or the picture: open an issue.
+ถามเรื่องการใช้ชื่อหรือภาพ: เปิด issue
 
-iOS and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC. iDroid
-is not affiliated with or endorsed by Apple or Google.
+iOS และ iPhone เป็นเครื่องหมายการค้าของ Apple Inc. Android เป็นเครื่องหมายการค้า
+ของ Google LLC iDroid ไม่เกี่ยวกับ Apple หรือ Google และไม่มีใครรับรองใคร

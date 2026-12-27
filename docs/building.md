@@ -1,112 +1,104 @@
-# Building iDroid
+# Build iDroid
 
-How to build the panel app and `ikernel` from source, install the APK on a device,
-and what the guest parts need. For what the pieces *are*, see
-[docs/architecture.md](architecture.md); for what breaks, see
-[KNOWN-ISSUES.md](../KNOWN-ISSUES.md).
+วิธี build แอป panel กับ `ikernel` จากซอร์ส วิธี install APK ลงเครื่อง และว่า guest
+part ต้องมีอะไร ส่วนพวกนี้*คืออะไร* ดู [docs/architecture.md](architecture.md)
+ส่วนอะไรพังตอนรัน ดู [KNOWN-ISSUES.md](../KNOWN-ISSUES.md)
 
-> This GitHub copy is a partial upload: it carries the front page and the build
-> entry points. The complete tree lands with the steps in
-> [PUBLISHING.md](../PUBLISHING.md).
+> GitHub อันนี้ยังเป็นการอัปโหลดยังไม่ครบ: มีหน้าแรกกับจุดเริ่ม build เท่านั้น
+> ตัวเต็มจะลงตามขั้นตอนใน [PUBLISHING.md](../PUBLISHING.md)
 
-## What you need
+## ต้องมีอะไรบ้าง
 
-A Linux host. The app, `ikernel`, `fwprep` and the GPU host all build on Linux;
-only the guest-side components (below) want Xcode or the project's guest
-toolchain. Have on hand:
+host ต้องเป็น Linux แอป, `ikernel`, `fwprep` กับ GPU host build บน Linux ได้หมด
+มีแค่ guest-side component (ด้านล่าง) ที่ต้องใช้ Xcode หรือ guest toolchain ของ
+โปรเจก เตรียมของพวกนี้ให้พร้อม:
 
-| Tool | Used for | Notes |
+| เครื่องมือ | ใช้ทำอะไร | โน้ต |
 | --- | --- | --- |
 | JDK 17+ | `javac`, `keytool` | |
-| Android SDK | headers, `aapt2`, `d8`, `zipalign`, `apksigner` | platform `android-37.0`, build-tools `37.0.0` |
-| Android NDK | `ikernel`, the JNI tools | r29 (`29.0.14206865`) |
+| Android SDK | header, `aapt2`, `d8`, `zipalign`, `apksigner` | platform `android-37.0`, build-tools `37.0.0` |
+| Android NDK | `ikernel`, เครื่องมือ JNI | r29 (`29.0.14206865`) |
 | CMake + Ninja | `ikernel` | |
-| Go (with CGO) | `fwprep` (`tools/fwprep`) | cross build to `android/arm64` |
-| Rust | the GPU host (see [docs/gpu](gpu/README.md)) | only if you rebuild the host |
-| ~10 GB disk | build intermediates | |
+| Go (เปิด CGO) | `fwprep` (`tools/fwprep`) | cross build ไป `android/arm64` |
+| Rust | GPU host (ดู [docs/gpu](gpu/README.md)) | ใช้เมื่อจะ rebuild host เองเท่านั้น |
+| ดิสก์ ~10 GB | ไฟล์กลางทางของ build | |
 
-Point the tools at the SDK with `ANDROID_HOME` and `ANDROID_NDK`
-(`scripts/build.sh` falls back to `~/dev/env/android-sdk`).
+ชี้ทาง SDK ให้เครื่องมือด้วย `ANDROID_HOME` กับ `ANDROID_NDK`
+(`scripts/build.sh` มี fallback ไป `~/dev/env/android-sdk`)
 
 ## Build ikernel
 
     ./scripts/build.sh
 
-Configures `kernel/` with CMake (Ninja, `RelWithDebInfo`, the NDK toolchain,
-`arm64-v8a`, API 33 headers) and builds `build/android/ikernel`.
+ตั้งค่า `kernel/` ด้วย CMake (Ninja, `RelWithDebInfo`, toolchain ของ NDK,
+`arm64-v8a`, header API 33) แล้ว build ออกมาเป็น `build/android/ikernel`
 
-## Build the gamepad plug-in
+## Build plug-in gamepad
 
     ./scripts/build-gamepad.sh
 
-Builds `assets/gamepad/GamepadOutput.plugin` into `build/guest/assets/gamepad/`
-so the next step packs it. Needs the guest-side sources, which land with the
-complete tree.
+build `assets/gamepad/GamepadOutput.plugin` ลง `build/guest/assets/gamepad/`
+เพื่อให้ขั้นถัดไปแพ็กมันไปด้วย ต้องมีซอร์สฝั่ง guest ซึ่งจะมาพร้อมตัวเต็ม
 
-## Build the APK
+## Build APK
 
     ./scripts/build-apk.sh
 
-One script for the whole package: `ikernel` (stripped with `--strip-debug`),
-`fwprep` packed as `libfwprep.so`, the app's hidden-API stubs and panel classes
-through `javac` + `d8` (`--min-api 26`), the JNI tools (`app/jni/display.c`,
-`video.c`, `keygrab.c`, `tools/display-relay.c`), then resources, `zipalign` and
-`apksigner`. Output: `dist/iDroid-iOS-remaster.apk` and its `.sha256`.
+สคริปต์เดียวจบทั้ง package: `ikernel` (strip ด้วย `--strip-debug`), `fwprep`
+แพ็กเป็น `libfwprep.so`, hidden-API stub กับ class ของ panel ผ่าน `javac` + `d8`
+(`--min-api 26`), เครื่องมือ JNI (`app/jni/display.c`, `video.c`, `keygrab.c`,
+`tools/display-relay.c`) ต่อด้วย resources, `zipalign` และ `apksigner`
+ผลลัพธ์: `dist/iDroid-iOS-remaster.apk` กับไฟล์ `.sha256` คู่กัน
 
-Versioning falls out of git: the version name is `git describe` with the leading
-`v` stripped (`0.12.0-394-g4aaea078` for the shipped build), the version code is
-the commit count (`1892`). A build from a dirty tree gets `-dirty` appended -
-commit first.
+เวอร์ชันมาจาก git เฉย ๆ: version name คือ `git describe` ตัด `v` ข้างหน้าทิ้ง
+(`0.12.0-394-g4aaea078` สำหรับ build ที่แจก) version code คือจำนวน commit (`1892`)
+build จาก tree ที่ยังมีอะไรไม่ commit จะติด `-dirty` ต่อท้าย - commit ให้เรียบร้อย
+ก่อนแล้วค่อย build
 
-The first build generates a debug keystore at
-`~/.config/idroid/debug.keystore` (`CN=iDroid debug`, store and key password
-`android`). Replace it with your own before shipping anything to other people.
+build แรกจะสร้าง debug keystore ที่ `~/.config/idroid/debug.keystore`
+(`CN=iDroid debug`, password ของ store กับ key คือ `android`) ก่อนเอาไปแจกคนอื่น
+เปลี่ยนเป็น keystore ของคุณเองก่อน
 
-### The guest parts
+### Guest part
 
-The APK's guest components - the Metal bundle, Mesa's Turnip and PanVK drivers,
-the speaker driver, camera provider, AirPlay encoder, installer daemons, DNS,
-location, cellular, share provider and the gamepad plug-in - are built by the
-project's guest toolchain (their scripts land with the complete tree). Lay them
-under `build/guest/` in the same layout the APK carries (`assets/gpu`,
-`assets/camera`, `assets/airplay`, `assets/audio`, `assets/gamepad`,
-`assets/daemons`, `assets/cellular`, `assets/share`,
+guest component ของ APK - Metal bundle, driver Turnip กับ PanVK ของ Mesa,
+speaker driver, camera provider, AirPlay encoder, installer daemon, DNS, location,
+cellular, share provider กับ plug-in gamepad - build ด้วย guest toolchain ของ
+โปรเจก (สคริปต์พวกนั้นจะมาพร้อมตัวเต็ม) วางไว้ใต้ `build/guest/` ตาม layout เดียว
+กับที่ APK แถมมา (`assets/gpu`, `assets/camera`, `assets/airplay`, `assets/audio`,
+`assets/gamepad`, `assets/daemons`, `assets/cellular`, `assets/share`,
 `lib/arm64-v8a/libvulkan_freedreno.so`,
-`lib/arm64-v8a/libvulkan_panfrost.so`) and `scripts/build-apk.sh` packs them
-as-is. Without them the build still succeeds and packs everything else; the
-panel boots to the setup screen and says what is missing.
+`lib/arm64-v8a/libvulkan_panfrost.so`) แล้ว `scripts/build-apk.sh` แพ็กตามที่เห็น
+ถ้าไม่มี build ยังสำเร็จ แพ็กของอื่นให้หมด แอปจะ boot ไปหยุดที่หน้า setup แล้วบอก
+เองว่าขาดอะไร
 
 ## Firmware
 
-Nothing of Apple's ships in the APK. On first setup the app downloads the iOS
-firmware directly from Apple's servers onto your device - you do not fetch it on
-a computer or side-load it. `fwprep` (packed as `libfwprep.so`) prepares the
-firmware cache on the device in parallel; the first boot then spends a few
-minutes at the Apple logo, like setting up a new iPhone.
+ใน APK ไม่มีของ Apple เลย ตอนตั้งค่าครั้งแรกแอปโหลด firmware iOS จากเซิร์ฟเวอร์
+Apple ลงเครื่องของคุณตรง ๆ - ไม่ต้องไปโหลดผ่านคอมหรือ side-load เอง `fwprep`
+(แพ็กเป็น `libfwprep.so`) เตรียม firmware cache บนเครื่องแบบขนาน boot แรกจะใช้
+เวลาอยู่หน้าโลโก้ Apple หลายนาที เหมือนเปิด iPhone ใหม่
 
-## Install and run
+## Install และรัน
 
-The device needs Android 8.0 or newer (`minSdkVersion` 26), `arm64-v8a`, and
-enough free storage for the firmware - the app checks and says so in Setup
-(see the storage table in the [README](../README.md)).
+เครื่องต้องมี Android 8.0 ขึ้นไป (`minSdkVersion` 26), `arm64-v8a` และพื้นที่ว่าง
+พอสำหรับ firmware - แอปเช็กให้และบอกใน Setup (ตารางพื้นที่อยู่ใน
+[README](../README.md))
 
     adb install dist/iDroid-iOS-remaster.apk
 
-The APK is debug-signed. If a differently-signed build is already installed,
-uninstall it first (`adb uninstall dev.idroid.panel`); Android refuses to
-update across signatures. Shizuku is optional but recommended - the app uses it
-for the privileged helpers when it is running, and falls back to its own
-mechanisms otherwise.
+APK นี้เซ็นด้วย debug key ถ้ามี build ที่เซ็นด้วย key อื่น install อยู่แล้วต้อง
+uninstall ออกก่อน (`adb uninstall dev.idroid.panel`) Android ข้ามลายเซ็นให้อัปเดต
+ไม่ได้ Shizuku เป็นของเสริมที่แนะนำ - แอปใช้มันยิงตัวช่วยที่ต้องใช้สิทธิ์ตอนที่มัน
+รันอยู่ ถ้าไม่มีก็กลับไปใช้กลไกของตัวเอง
 
-## Troubleshooting a build
+## ติดปัญหาตอน build
 
-- `aapt2` cannot find `android-37.0`: your SDK lacks that platform - install it
-  or point `ANDROID_HOME` at the right SDK.
-- `d8` complains about hidden-API stubs leaking: `scripts/build-apk.sh` checks
-  for exactly that and fails the build; build the stubs first (`app/hidden-api`
-  is compiled before `app/src`).
-- The GPU host or drivers fail to build: read
-  [docs/gpu/README.md](gpu/README.md) - the pinned sources and their licenses
-  are documented there.
-- Runtime problems are not build problems: [KNOWN-ISSUES.md](../KNOWN-ISSUES.md)
-  tracks them by device and driver.
+- `aapt2` หา `android-37.0` ไม่เจอ: SDK คุณไม่มี platform นั้น - install เพิ่ม หรือ
+  ชี้ `ANDROID_HOME` ไป SDK ที่ถูก
+- `d8` บ่นว่า hidden-API stub รั่ว: `scripts/build-apk.sh` เช็คจุดนี้พอดีและ
+  ตัด build ทิ้ง; build stub ก่อน (`app/hidden-api` compile ก่อน `app/src`)
+- GPU host หรือ driver build ไม่ผ่าน: อ่าน [docs/gpu/README.md](gpu/README.md) -
+  ซอร์สที่ pin ไว้กับ license ของมันเขียนไว้ที่นั่น
+- ปัญหาตอนรันไม่ใช่ปัญหาตอน build: [KNOWN-ISSUES.md](../KNOWN-ISSUES.md) เก็บไว้
+  ตามเครื่องกับ driver

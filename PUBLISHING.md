@@ -1,67 +1,66 @@
-# Publishing this fork
+# การเผยแพร่ fork นี้
 
-This repository is the iOS-only remaster of iDroid: one system, iOS 27.2.1 on iPhone 14,
-with the iPadOS, macOS, watchOS, tvOS and HomeView entry points removed. The kernel, the
-GPU host, the firmware preparation and the guest components stay, because iOS needs them.
+repo นี้คือ remaster ของ iDroid ที่เหลือ iOS อย่างเดียว: หนึ่งระบบ iOS 27.2.1 บน
+iPhone 14 ตัดจุดเข้าของ iPadOS, macOS, watchOS, tvOS กับ HomeView ออกหมด ส่วน
+kernel, GPU host, การเตรียม firmware กับ guest component เก็บไว้ เพราะ iOS ต้องใช้
 
-The APK this repository publishes:
+APK ที่ repo นี้เผยแพร่:
 
 | | |
 | --- | --- |
 | Package | `dev.idroid.panel`, versionCode 1892, versionName `0.12.0-394-g4aaea078` |
-| SDK | minSdk 26, targetSdk 37, `arm64-v8a` only |
-| Signature | the debug key (`CN=iDroid debug`), APK signature schemes v2 and v3 |
-| Size | 32,052,276 bytes |
+| SDK | minSdk 26, targetSdk 37, เฉพาะ `arm64-v8a` |
+| ลายเซ็น | debug key (`CN=iDroid debug`), APK signature scheme v2 กับ v3 |
+| ขนาด | 32,052,276 ไบต์ |
 | SHA-256 | `997edf1558948a92f4409ceead855b88453e29f9d21b5d1d85486358e00db0e1` |
 
-What it carries: `libikernel.so` (the XNU stand-in), `libfwprep.so` (firmware preparation),
-the GPU host with reims-vgpu and the Turnip and PanVK drivers (`libgpuhost.so`,
-`libreims_vgpu*.so`, `libvulkan_freedreno.so`, `libvulkan_panfrost.so`), and the guest
-components (`assets/audio/iDroidAudio.driver`, the camera, the installer, DNS, the sensors,
-the gamepad, cellular, and the AirPlay and AirDrop helpers).
+ของที่อยู่ในนั้น: `libikernel.so` (ตัวแทน XNU), `libfwprep.so` (เตรียม firmware),
+GPU host พร้อม reims-vgpu กับ driver Turnip และ PanVK (`libgpuhost.so`,
+`libreims_vgpu*.so`, `libvulkan_freedreno.so`, `libvulkan_panfrost.so`) และ
+guest component (`assets/audio/iDroidAudio.driver`, กล้อง, installer, DNS,
+เซ็นเซอร์, gamepad, cellular กับตัวช่วย AirPlay และ AirDrop)
 
-Two things to know before you hand this build to anyone:
+สองเรื่องที่ต้องรู้ก่อนเอา build นี้ไปให้ใครใช้:
 
-- It is **signed with the debug key**, so it does not install over the official app, whose
-  signing key is private: uninstall that first, or sign this build with a key of your own.
-- **It has not been measured on a device.** This build has no frame-rate, input-latency or
-  stability number behind it; do not quote any.
+- **เซ็นด้วย debug key** เลย install ทับแอปตัวทางการไม่ได้ (ตัวทางการเซ็นด้วย key
+  ส่วนตัว) ต้อง uninstall ตัวเก่าก่อน หรือเอา build นี้ไปเซ็นใหม่ด้วย key ของคุณเอง
+- **ยังไม่เคยวัดผลบนเครื่องจริง** build นี้ไม่มีตัวเลขเฟรมเรต ความหน่วง input
+  หรือความเสถียรไว้อ้างเลย อย่าเอาไปอ้าง
 
-Before publishing a changed version publicly, give it a name, an icon and a package name of
-its own ([TRADEMARKS.md](TRADEMARKS.md)): the GPL lets you change the code, and its section
-7(e) term keeps the project's name and picture out of a changed build.
+ก่อนเผยแพร่เวอร์ชันที่แก้แล้วแบบสาธารณะ ตั้งชื่อ ไอคอน และชื่อ package ของตัวเอง
+ให้มัน ([TRADEMARKS.md](TRADEMARKS.md)): GPL ให้แก้โค้ดได้ และข้อ 7(e) ของมันกัน
+ไม่ให้เอาชื่อกับภาพของโปรเจกไปใส่ build ที่แก้แล้ว
 
-## Publishing it
+## วิธีเผยแพร่
 
-`scripts/publish-github.sh` pushes this branch to `main` of `makasof/horizon` and uploads the
-APK as a release. Run it in a clone with push access, with the GitHub CLI (`gh`) or a
-`GH_TOKEN` for the release upload:
+`scripts/publish-github.sh` push branch นี้ขึ้น `main` ของ `makasof/horizon` แล้ว
+อัปโหลด APK เป็น release รันใน clone ที่มีสิทธิ์ push พร้อม GitHub CLI (`gh`) หรือ
+`GH_TOKEN` สำหรับอัปโหลด release:
 
 ```sh
 scripts/publish-github.sh ../download/iDroid-iOS-remaster.apk v1.0.0
 PUBLISH_DRY_RUN=1 scripts/publish-github.sh ../download/iDroid-iOS-remaster.apk v1.0.0
 ```
 
-With no APK argument it looks in `download/` and `app/build/outputs/apk/`. The push is a
-`--force` push of the current branch to `main`: it replaces that branch, so run it on the
-branch you mean to publish.
+ถ้าไม่ส่งตัว APK มันจะหาเองใน `download/` กับ `app/build/outputs/apk/` การ push เป็น
+`--force` จาก branch ปัจจุบันไปทับ `main`: มันทับ branch นั้นเลย รันบน branch ที่
+ตั้งใจจะเผยแพร่เท่านั้น
 
-The script writes the APK's SHA-256 next to it (`<apk>.sha256`) and puts the checksum in the
-release notes.
+สคริปต์เขียน SHA-256 ของ APK ไว้ข้าง ๆ ไฟล์ (`<apk>.sha256`) และเอา checksum ไป
+ใส่ใน release notes ด้วย
 
-## Completing the upload
+## ปิดงานที่เหลือ
 
-The sandbox that built the APK cannot authenticate a git push or a release upload to GitHub:
-it holds no token and no key. What it put here through the GitHub connection is the front
-page: this file, the README, the license, the build entry points and the publishing script.
-The complete tree — the kernel, the app, the GPU host, the guest components and the tests —
-and the APK as a release land once a credential is available, in either of two ways:
+sandbox ที่ build APK นี้ยืนยันตัวกับ git push หรืออัปโหลด release ไม่ได้: ไม่มี
+token ไม่มี key ที่มันวางไว้ที่นี่ผ่านการเชื่อมต่อ GitHub คือหน้าแรก: ไฟล์นี้,
+README, license, จุดเริ่ม build และสคริปต์เผยแพร่ ตัวเต็ม - kernel, แอป, GPU host,
+guest component กับเทสต์ - และ APK เป็น release จะมาเมื่อมี credential โดยมีสอง
+ทาง:
 
-- **A GitHub token given to the assistant** (fine-grained, read/write contents on this
-  repository, and releases): it then pushes the branch and uploads the release from the
-  sandbox itself.
-- **By hand, from the `horizon-source.bundle` file**: the bundle carries the fork's nine
-  commits on top of tiann/idroid's history, with the test blobs gone.
+- **ส่ง GitHub token ให้ผู้ช่วย** (แบบ fine-grained, read/write contents ของ repo
+  นี้ รวม releases) แล้วมันจะ push branch กับอัปโหลด release จาก sandbox เอง
+- **หรือทำมือจากไฟล์ `horizon-source.bundle`**: bundle เก็บ commit ทั้งเก้าของ fork
+  ที่วางทับ history ของ tiann/idroid (ตัด blob ของเทสต์ออก)
 
   ```sh
   git clone horizon-source.bundle horizon
@@ -70,5 +69,4 @@ and the APK as a release land once a credential is available, in either of two w
   scripts/publish-github.sh <apk> v1.0.0
   ```
 
-Once the complete tree has landed, drop the "partial upload" note from the README and this
-section.
+พอตัวเต็มลงแล้ว เอาโน้ต "อัปโหลดยังไม่ครบ" ออกจาก README และตัด section นี้ทิ้ง
