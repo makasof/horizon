@@ -266,8 +266,8 @@ distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; withou
 implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Each source file
 names its license on its first line (`SPDX-License-Identifier`).
 
-As section 7(e) of the GPL allows, the license grants no rights under trademark law to
-the name "iDroid" or to the project's picture: a changed version takes a name and an icon of its
+As section 7(e) of the GPL allows, the license grants no rights under trademark law to the
+name "iDroid" or to the project's picture: a changed version takes a name and an icon of its
 own ([TRADEMARKS.md](TRADEMARKS.md)).
 
 Other people's work in the repository and in the app stays under its own license:
